@@ -8,7 +8,7 @@ const CONFIG = {
   tambahanVip: 2000,        // tambahan harga per kursi VIP (D1-D4)
   frekuensi: 987,           // frekuensi walkie-talkie Riko (98.7 MHz) untuk sinopsis
   tayangPerdana: "2026-12-15T10:30:00+07:00",
-  modeLokal: false,         // true = izinkan pesanan walau Firebase belum tersambung (TIDAK disarankan: kursi tidak terbagi antar perangkat)
+  modeLokal: true,         // true = izinkan pesanan walau Firebase belum tersambung (TIDAK disarankan: kursi tidak terbagi antar perangkat)
   tayangSelesai: "2026-12-17T15:00:00+07:00",
   sinopsis: "Gimo (20), mahasiswa DKV yang terancam drop out karena kecanduan Free Fire, dikenal sebagai streamer yang jago bicara daripada bermain. Suatu malam, headset-nya mengalami interferensi dan tersambung ke walkie-talkie kelompok kriminal pimpinan Riko. Ocehan Gimo saat bermain game justru dianggap sebagai strategi penyelamatan, tanpa sadar menyeretnya ke dalam dunia kriminal.",
 
