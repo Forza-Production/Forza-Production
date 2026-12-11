@@ -2,9 +2,9 @@
    Salin dari: Firebase Console → Project settings (ikon roda gigi) → General → Your apps → Web app → "SDK setup and configuration" → Config.
    Catatan: nilai ini BUKAN rahasia (memang tampil di browser). Keamanan data dijaga oleh database.rules.json. */
 window.FIREBASE_CONFIG = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "NAMA-PROYEK.firebaseapp.com",
-  databaseURL: "https://NAMA-PROYEK-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "NAMA-PROYEK",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyD7BjykCr0EhcYMk4_6ziSbv_ou60lVYCk",
+  authDomain: "forza-production.firebaseapp.com",
+  databaseURL: "https://forza-production-default-rtdb.firebaseio.com",
+  projectId: "forza-production",
+  appId: "1:77062460523:web:c8f741e0f97d0e173c8d2e"
 };
