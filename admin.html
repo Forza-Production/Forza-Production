@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel Admin — Forza Tiket Film</title>
+<style>
+  :root{--ink:#17101a;--panel:#231824;--panel2:#2d2030;--line:#47364e;--paper:#f6efe4;--muted:#b9abbe;--tape:#ffd23f;--flame:#ff5a2c;--teal:#33c4b3;--ok:#5fe08a;--bad:#ff7a7a;--taken:#4b4354}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--paper);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--tape);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:10;background:rgba(23,16,26,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:10px}
+  .brand{font-weight:800;font-size:17px}.brand span{color:var(--tape)}
+  .btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-weight:600;font-size:14px}
+  .btn:hover{border-color:var(--tape)}
+  .btn.main{background:var(--tape);border-color:var(--tape);color:var(--ink)}
+  .btn.ok{border-color:var(--ok);color:var(--ok)}.btn.bad{border-color:var(--bad);color:var(--bad)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .center{max-width:400px;margin:12vh auto 0}
+  h1,h2{font-size:20px;margin-bottom:12px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px;font-weight:600}
+  input,select{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .msg{margin-top:12px;font-size:14px;color:var(--bad)}
+  .note{color:var(--muted);font-size:14px}
+  code{background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all;user-select:all}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+  .stat b{display:block;font-size:24px;line-height:1.2}.stat span{font-size:13px;color:var(--muted)}
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tabs button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;color:var(--muted)}
+  .tabs button.on{background:var(--tape);border-color:var(--tape);color:var(--ink)}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .tools input{flex:1 1 200px;width:auto}.tools select{width:auto}
+  .list{display:grid;gap:10px}
+  .order{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-left:5px solid var(--tape)}
+  .order.lunas{border-left-color:var(--ok)}.order.batal{border-left-color:var(--bad);opacity:.7}
+  .order .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .order .kode{font-weight:800;letter-spacing:.04em}
+  .badge{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--tape);color:var(--ink);text-transform:uppercase}
+  .lunas .badge{background:var(--ok)}.batal .badge{background:var(--bad)}
+  .order dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-size:14px}
+  .order dt{color:var(--muted)}.order dd{word-break:break-word}
+  .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .acts a.btn{text-decoration:none;display:inline-block}
+  .empty{text-align:center;color:var(--muted);padding:30px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.picker select{flex:1 1 140px}
+  .hall{display:grid;gap:14px;justify-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:8px}
+  .screen{width:80%;text-align:center;background:var(--paper);color:var(--ink);font-weight:800;letter-spacing:.3em;border-radius:6px;padding:4px 0;font-size:12px}
+  .grp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .grp .gap{width:22px}
+  .seat{width:52px;height:46px;border-radius:10px;border:1px solid transparent;background:var(--flame);color:#1a0904;font-weight:800}
+  .seat.vip{background:var(--teal);color:#06231f}
+  .seat.taken{background:var(--taken);color:var(--muted);border-color:var(--line)}
+  .seat.blok{background:repeating-linear-gradient(45deg,var(--taken) 0 6px,#5b5164 6px 12px)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-weight:700;border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:30}
+  #toast.show{opacity:1}
+  .hide{display:none!important}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Forza <span>Admin</span></div>
+  <div id="who" class="hide" style="display:flex;gap:10px;align-items:center">
+    <span class="note" id="whoMail"></span>
+    <a class="btn" href="index.html" style="text-decoration:none">Lihat situs</a>
+    <button class="btn" id="btnOut" type="button">Keluar</button>
+  </div>
+</div></header>
+
+<main class="wrap" style="padding-bottom:60px">
+
+  <!-- Belum dikonfigurasi -->
+  <section id="vSetup" class="card center hide">
+    <h1>Firebase belum disiapkan</h1>
+    <p class="note">Isi file <code>firebase-config.js</code> dengan konfigurasi proyek Firebase kamu, lalu muat ulang halaman ini. Langkah lengkap ada di README.</p>
+  </section>
+
+  <!-- Login -->
+  <section id="vLogin" class="card center hide">
+    <h1>Masuk panel admin</h1>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username">
+    <label for="pass">Kata sandi</label>
+    <input id="pass" type="password" autocomplete="current-password">
+    <button class="btn main" id="btnIn" type="button" style="width:100%;margin-top:16px">Masuk</button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </section>
+
+  <!-- Bukan admin -->
+  <section id="vDenied" class="card center hide">
+    <h1>Akun ini belum jadi admin</h1>
+    <p class="note">Login berhasil, tetapi akun ini belum didaftarkan sebagai admin. Di Firebase Console → Realtime Database, tambahkan data berikut:</p>
+    <p style="margin-top:10px">Nama node: <code id="uidNode"></code></p>
+    <p style="margin-top:6px">Nilai: <code>true</code></p>
+    <p class="note" style="margin-top:10px">Setelah itu muat ulang halaman ini.</p>
+  </section>
+
+  <!-- Dasbor -->
+  <section id="vApp" class="hide">
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="on" data-tab="pesanan">Pesanan</button>
+      <button type="button" data-tab="kursi">Kursi</button>
+    </div>
+
+    <div id="tPesanan">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Cari kode, nama, kelas, WA, jadwal…" aria-label="Cari pesanan">
+        <select id="fStatus" aria-label="Filter status">
+          <option value="">Semua status</option>
+          <option value="menunggu">Menunggu</option>
+          <option value="lunas">Lunas</option>
+          <option value="batal">Batal</option>
+        </select>
+        <button class="btn" id="btnCsv" type="button">Unduh CSV</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+
+    <div id="tKursi" class="hide">
+      <div class="card" style="margin-bottom:14px">
+        <h2>Denah kursi</h2>
+        <div class="picker">
+          <select id="pHari" aria-label="Hari"></select>
+          <select id="pSesi" aria-label="Sesi"></select>
+        </div>
+        <div class="hall" id="hall"></div>
+        <div class="legend">
+          <span><i style="background:var(--flame)"></i>Reguler kosong</span>
+          <span><i style="background:var(--teal)"></i>VIP kosong</span>
+          <span><i style="background:var(--taken)"></i>Dipesan</span>
+          <span><i style="background:repeating-linear-gradient(45deg,#4b4354 0 3px,#5b5164 3px 6px)"></i>Diblokir admin</span>
+        </div>
+        <p class="note" style="margin-top:10px">Ketuk kursi kosong untuk memblokirnya (misalnya penjualan langsung/offline). Ketuk kursi blokir untuk membukanya lagi. Kursi dari pesanan dikelola di tab Pesanan.</p>
+      </div>
+      <div class="card scroll">
+        <h2>Ringkasan semua sesi</h2>
+        <table id="sumTable"></table>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="firebase-config.js"></script>
+<script src="config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, onValue, get, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
+const arr = v => Array.isArray(v) ? v.filter(Boolean) : Object.values(v || {});
+const SEATS = ["A1","A2","A3","A4","B1","B2","B3","B4","C1","C2","C3","C4","D1","D2","D3","D4"];
+const isVip = id => id.startsWith("D");
+const views = ["vSetup","vLogin","vDenied","vApp"];
+const show = v => { views.forEach(x => $(x).classList.toggle("hide", x !== v)); $("who").classList.toggle("hide", v !== "vApp" && v !== "vDenied"); };
+
+let toastT;
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 3200); }
+
+const cfg = window.FIREBASE_CONFIG;
+if (!cfg || !cfg.apiKey || cfg.apiKey.startsWith("ISI_") || /NAMA-PROYEK/.test(cfg.databaseURL || "")) {
+  show("vSetup");
+} else {
+  start();
+}
+
+function start(){
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+  let orders = {}, kursi = {}, unsub = [];
+  let tab = "pesanan";
+
+  const stop = () => { unsub.forEach(f => f()); unsub = []; orders = {}; kursi = {}; };
+
+  onAuthStateChanged(auth, async user => {
+    stop();
+    if (!user) { show("vLogin"); return; }
+    $("whoMail").textContent = user.email || "";
+    let isAdmin = false;
+    try { isAdmin = (await get(ref(db, "admins/" + user.uid))).val() === true; } catch (e) {}
+    if (!isAdmin) { $("uidNode").textContent = "admins/" + user.uid; show("vDenied"); return; }
+    show("vApp");
+    unsub.push(onValue(ref(db, "pesanan"), s => { orders = s.val() || {}; render(); }, e => toast("Gagal membaca pesanan: " + e.code)));
+    unsub.push(onValue(ref(db, "kursi"), s => { kursi = s.val() || {}; render(); }, e => toast("Gagal membaca kursi: " + e.code)));
+  });
+
+  /* ---------- Login ---------- */
+  async function login(){
+    $("loginMsg").textContent = "";
+    $("btnIn").disabled = true;
+    try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value); $("pass").value = ""; }
+    catch (e) {
+      const m = { "auth/invalid-credential":"Email atau kata sandi salah.", "auth/invalid-email":"Format email tidak valid.", "auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi beberapa menit lagi.", "auth/network-request-failed":"Koneksi bermasalah." };
+      $("loginMsg").textContent = m[e.code] || "Gagal masuk (" + e.code + ").";
+    }
+    $("btnIn").disabled = false;
+  }
+  $("btnIn").onclick = login;
+  $("pass").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+  $("btnOut").onclick = () => signOut(auth);
+
+  /* ---------- Tab ---------- */
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    tab = b.dataset.tab;
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+    $("tPesanan").classList.toggle("hide", tab !== "pesanan");
+    $("tKursi").classList.toggle("hide", tab !== "kursi");
+    render();
+  });
+
+  /* ---------- Render ---------- */
+  const list = () => Object.values(orders).sort((a, b) => (b.dibuat || 0) - (a.dibuat || 0));
+
+  function render(){
+    const all = list();
+    const aktif = all.filter(o => o.status !== "batal");
+    const lunas = all.filter(o => o.status === "lunas");
+    const menunggu = all.filter(o => o.status === "menunggu");
+    const nKursi = Object.values(kursi).reduce((a, s) => a + Object.keys(s || {}).length, 0);
+    $("stats").innerHTML = [
+      [all.length, "Total pesanan"],
+      [menunggu.length, "Menunggu pembayaran"],
+      [lunas.length, "Lunas"],
+      [rp(lunas.reduce((a, o) => a + (o.total || 0), 0)), "Pendapatan (lunas)"],
+      [rp(menunggu.reduce((a, o) => a + (o.total || 0), 0)), "Potensi (menunggu)"],
+      [nKursi, "Kursi terkunci"]
+    ].map(([b, s]) => `<div class="card stat"><b>${esc(b)}</b><span>${s}</span></div>`).join("");
+    if (tab === "pesanan") renderOrders(); else renderKursi();
+  }
+
+  function renderOrders(){
+    const q = $("q").value.trim().toLowerCase(), st = $("fStatus").value;
+    const rows = list().filter(o => (!st || o.status === st) &&
+      (!q || [o.kode, o.nama, o.kelas, o.wa, o.jadwal, o.paket].some(v => String(v || "").toLowerCase().includes(q))));
+    if (!rows.length) { $("list").innerHTML = `<div class="empty">Belum ada pesanan yang cocok.</div>`; return; }
+    $("list").innerHTML = rows.map(o => {
+      const st = o.status || "menunggu", seats = arr(o.kursi), vip = arr(o.vip);
+      return `<article class="order ${esc(st)}" data-kode="${esc(o.kode)}">
+        <div class="top"><span class="kode">${esc(o.kode)}</span><span class="badge">${esc(st)}</span></div>
+        <dl>
+          <dt>Nama</dt><dd>${esc(o.nama)} · ${esc(o.kelas)}</dd>
+          <dt>WhatsApp</dt><dd>${esc(o.wa)}</dd>
+          <dt>Jadwal</dt><dd>${esc(o.jadwal)}</dd>
+          <dt>Paket</dt><dd>${esc(o.paket)}</dd>
+          <dt>Kursi</dt><dd>${esc(seats.join(", "))}${vip.length ? ` (VIP: ${esc(vip.join(", "))})` : ""}</dd>
+          <dt>Total</dt><dd><b>${esc(rp(o.total))}</b></dd>
+          ${o.catatan ? `<dt>Catatan</dt><dd>${esc(o.catatan)}</dd>` : ""}
+          <dt>Dibuat</dt><dd>${esc(o.dibuat ? new Date(o.dibuat).toLocaleString("id-ID") : "-")}</dd>
+        </dl>
+        <div class="acts">
+          ${st === "menunggu" ? `<button class="btn ok" data-act="lunas" type="button">Tandai lunas</button>` : ""}
+          ${st === "lunas" ? `<button class="btn" data-act="menunggu" type="button">Kembali ke menunggu</button>` : ""}
+          ${st !== "batal" ? `<button class="btn bad" data-act="batal" type="button">Batalkan &amp; bebaskan kursi</button>` : ""}
+          <a class="btn" target="_blank" rel="noopener" href="${waLink(o)}">Chat WA</a>
+          <button class="btn bad" data-act="hapus" type="button">Hapus</button>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function waLink(o){
+    let n = String(o.wa || "").replace(/\D/g, "");
+    if (n.startsWith("0")) n = "62" + n.slice(1);
+    const t = o.status === "lunas"
+      ? `Halo ${o.nama}, pembayaran tiket ${o.kode} sudah kami terima. Sampai jumpa di ${CONFIG.lokasi}!`
+      : `Halo ${o.nama}, kami dari panitia ${CONFIG.film}. Terkait pesanan ${o.kode} (${rp(o.total)}).`;
+    return "https://wa.me/" + n + "?text=" + encodeURIComponent(t);
+  }
+
+  $("q").addEventListener("input", renderOrders);
+  $("fStatus").addEventListener("change", renderOrders);
+
+  /* ---------- Aksi pesanan ---------- */
+  const seatPaths = o => {
+    const u = {};
+    for (const s of arr(o.kursi)) if (kursi[o.kunci] && kursi[o.kunci][s] && kursi[o.kunci][s].o === o.kode) u[`kursi/${o.kunci}/${s}`] = null;
+    return u;
+  };
+  async function write(u, ok){
+    try { await update(ref(db), u); toast(ok); }
+    catch (e) { toast(e.code === "PERMISSION_DENIED" ? "Ditolak: akun ini tidak punya izin admin." : "Gagal menyimpan: " + e.message); }
+  }
+
+  $("list").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]");
+    if (!b) return;
+    const o = orders[b.closest(".order").dataset.kode];
+    if (!o) return;
+    const act = b.dataset.act, now = Date.now(), p = `pesanan/${o.kode}/`;
+    if (act === "lunas" || act === "menunggu") write({ [p + "status"]: act, [p + "diperbarui"]: now }, "Status diperbarui.");
+    if (act === "batal") {
+      if (!confirm(`Batalkan pesanan ${o.kode} dan bebaskan kursinya?`)) return;
+      write({ [p + "status"]: "batal", [p + "diperbarui"]: now, ...seatPaths(o) }, "Pesanan dibatalkan, kursi dibebaskan.");
+    }
+    if (act === "hapus") {
+      if (!confirm(`Hapus permanen pesanan ${o.kode}? Kursi yang masih dikunci pesanan ini ikut dibebaskan.`)) return;
+      write({ ["pesanan/" + o.kode]: null, ...seatPaths(o) }, "Pesanan dihapus.");
+    }
+  });
+
+  /* ---------- CSV ---------- */
+  $("btnCsv").onclick = () => {
+    const cell = v => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const head = ["Kode","Nama","Kelas","WhatsApp","Jadwal","Paket","Kursi","Total","Status","Catatan","Dibuat"];
+    const rows = list().map(o => [o.kode, o.nama, o.kelas, o.wa, o.jadwal, o.paket, arr(o.kursi).join(" "), o.total, o.status, o.catatan, o.dibuat ? new Date(o.dibuat).toLocaleString("id-ID") : ""]);
+    const csv = "\ufeff" + [head, ...rows].map(r => r.map(cell).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "pesanan-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+
+  /* ---------- Kursi ---------- */
+  $("pHari").innerHTML = CONFIG.hari.map(h => `<option value="${esc(h.id)}">${esc(h.nama)}, ${esc(h.tgl)}</option>`).join("");
+  const fillSesi = () => {
+    const h = CONFIG.hari.find(x => x.id === $("pHari").value);
+    $("pSesi").innerHTML = h.sesi.map((j, i) => `<option value="${i + 1}">Sesi ${i + 1} · ${esc(j)} WIB</option>`).join("");
+  };
+  fillSesi();
+  $("pHari").onchange = () => { fillSesi(); renderKursi(); };
+  $("pSesi").onchange = renderKursi;
+
+  const curKey = () => $("pHari").value + "-" + $("pSesi").value;
+  const seatBtn = (id, data) => {
+    const cls = ["seat", isVip(id) ? "vip" : "", data ? "taken" : "", data && data.o === "ADMIN" ? "blok" : ""].join(" ");
+    const tip = data ? (data.o === "ADMIN" ? "Diblokir admin" : "Pesanan " + data.o) : "Kosong";
+    return `<button type="button" class="${cls}" data-id="${id}" title="${esc(tip)}">${id}</button>`;
+  };
+  function renderKursi(){
+    const d = kursi[curKey()] || {};
+    const grp = ids => `<div class="grp">${ids.map(id => seatBtn(id, d[id])).join("")}</div>`;
+    $("hall").innerHTML = `<div class="screen">LAYAR</div>${grp(["C1","C2","C3","C4"])}${grp(["D1","D2","D3","D4"])}${grp(["A1","A2","A3","A4"])}${grp(["B1","B2","B3","B4"])}`;
+    $("sumTable").innerHTML = `<tr><th>Hari</th><th>Sesi</th><th>Jam</th><th>Terisi</th></tr>` +
+      CONFIG.hari.flatMap(h => h.sesi.map((j, i) => {
+        const n = Object.keys(kursi[h.id + "-" + (i + 1)] || {}).length;
+        return `<tr><td>${esc(h.nama)} ${esc(h.pendek)}</td><td>${i + 1}</td><td>${esc(j)}</td><td>${n} / ${SEATS.length}</td></tr>`;
+      })).join("");
+  }
+  $("hall").addEventListener("click", e => {
+    const b = e.target.closest(".seat");
+    if (!b) return;
+    const id = b.dataset.id, k = curKey(), cur = (kursi[k] || {})[id];
+    if (!cur) write({ [`kursi/${k}/${id}`]: { o: "ADMIN", t: Date.now() } }, `Kursi ${id} diblokir.`);
+    else if (cur.o === "ADMIN") write({ [`kursi/${k}/${id}`]: null }, `Kursi ${id} dibuka kembali.`);
+    else toast(`Kursi ${id} dipesan lewat ${cur.o}. Kelola di tab Pesanan.`);
+  });
+}
+</script>
+</body>
+</html>
